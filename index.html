@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anant Sirsath — Portfolio</title>
+  <meta name="description" content="Single-page portfolio website for Anant Sirsath (Software Developer)." />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    /* === YOUR 'At a glance' tile styles (added) === */
+    .glance-tiles .tile {
+      color: #fff;
+      border: 0;
+      font-weight: 600;
+    }
+    .glance-tiles .tile-1 {
+      background: linear-gradient(135deg, #22d3ee, #7dd3fc); /* cyan → sky */
+    }
+    .glance-tiles .tile-2 {
+      background: linear-gradient(135deg, #a78bfa, #60a5fa); /* violet → blue */
+    }
+    .glance-tiles .tile-3 {
+      background: linear-gradient(135deg, #06b6d4, #34d399); /* cyan → emerald */
+    }
+    .glance-tiles .tile-4 {
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8); /* blue shades */
+    }
+
+	/* --- High-contrast skill chips for the About section --- */
+/* --- High-contrast skill chips for About --- */
+.tags { display: flex; flex-wrap: wrap; gap: .6rem .6rem; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: .38rem .75rem;
+  border-radius: 999px;
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .2px;
+  line-height: 1;
+  color: #0e1b23; /* dark text */
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(0,0,0,.08);
+  box-shadow: 0 3px 6px rgba(0,0,0,.08);
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+
+/* Themed subtle variants */
+.tag.cyan   { background: linear-gradient(135deg, #e0f9ff, #c8f2ff); border-color: #22d3ee; }
+.tag.violet { background: linear-gradient(135deg, #f0eaff, #e5dbff); border-color: #a78bfa; }
+.tag.emerald{ background: linear-gradient(135deg, #e6fff6, #d4fce9); border-color: #34d399; }
+
+/* Hover effect */
+.tag:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,.15);
+}
+
+/* Optional: staggered entrance with your reveal class */
+.reveal.tag { opacity: 0; }
+.reveal.tag.in { opacity: 1; transition: opacity .35s ease .05s; }
+
+
+    :root{
+      /* Brand palette tuned for deep-tech background */
+      --brand-1:#7dd3fc;      /* sky-300 */
+      --brand-2:#22d3ee;      /* cyan-400 */
+      --brand-3:#a78bfa;      /* violet-400 */
+      --brand-4:#34d399;      /* emerald-400 */
+
+      --nav-bg: rgba(8,21,31,.88);
+      --nav-link:#e9fbff;
+      --nav-link-hover:#aef;
+      --nav-link-active:#22d3ee;
+      --dropdown-bg:#0e2432;
+      --dropdown-item:#dff6ff;
+      --dropdown-hover:#173749;
+
+      --surface-glass: rgba(255,255,255,.94);
+      --text-on-dark:#e8f7ff;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      margin: 0; color: #212529;
+      background:
+        radial-gradient(900px 500px at 15% -10%, #162b45 0%, rgba(22,43,69,0) 70%),
+        radial-gradient(700px 450px at 120% 10%, #0b2230 0%, rgba(11,34,48,0) 70%),
+        linear-gradient(160deg, #0e1b23, #0f2431 40%, #0b2230 100%);
+      background-attachment: fixed;
+    }
+
+    /* Fullscreen canvas background (NETWORK + DATA PULSES) */
+    #bg-canvas { position: fixed; inset: 0; z-index: -1; display: block; background: transparent; }
+
+    /* ===== NAVBAR: smart hide/reveal + high contrast ===== */
+    .navbar {
+      --nav-h: 64px;
+      height: var(--nav-h);
+      backdrop-filter: saturate(180%) blur(10px);
+      background: var(--nav-bg) !important;
+      border-bottom: 1px solid rgba(255,255,255,.08)!important;
+      transition: transform .35s ease, box-shadow .35s ease, background .35s ease;
+    }
+    .navbar.nav-hidden { transform: translateY(-100%); }
+    .navbar.nav-scrolled { box-shadow: 0 10px 30px rgba(0,0,0,.25); background: rgba(8,21,31,.95)!important; }
+
+    .navbar .navbar-brand { color: var(--brand-2); font-weight: 800; letter-spacing:.3px; }
+    .navbar .navbar-brand:hover{ color: var(--brand-1); }
+
+    .navbar .nav-link{ color: var(--nav-link) !important; position: relative; font-weight: 600; }
+    .navbar .nav-link:hover{ color: var(--nav-link-hover) !important; }
+    .navbar .nav-link.active{ color: var(--nav-link-active) !important; }
+    .navbar .nav-link.active::after{
+      content:""; position:absolute; left:.5rem; right:.5rem; bottom:.35rem; height:2px;
+      background: linear-gradient(90deg, var(--brand-2), var(--brand-3)); border-radius:2px;
+    }
+
+    /* Submenu styling */
+    .dropdown-menu{
+      background: var(--dropdown-bg);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: 0 16px 36px rgba(0,0,0,.45);
+      padding:.4rem;
+      animation: dropFade .18s ease-out;
+    }
+    @keyframes dropFade { from { opacity:0; transform: translateY(-6px) scale(.98);} to { opacity:1; transform:none; } }
+    .dropdown-item{ color: var(--dropdown-item); border-radius: .4rem; }
+    .dropdown-item:hover,.dropdown-item:focus{ background:var(--dropdown-hover); color:#fff; }
+    .dropdown-divider{ border-top-color: rgba(255,255,255,.09); }
+
+    .section { padding: 80px 0; }
+    .hero { padding: 120px 0 80px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.5); position: relative; }
+    .tag { display:inline-block; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:.25rem .6rem; margin:.2rem; font-size:.85rem; background: rgba(255,255,255,0.12); color: #fff; }
+
+    /* Timeline */
+    .timeline { position: relative; }
+    .timeline::before { content:""; position:absolute; left:20px; top:0; bottom:0; width:2px; background:#e9ecef; }
+    .t-item { position: relative; padding-left:60px; margin-bottom:28px; }
+    .t-item::before { content:""; position:absolute; left:12px; top:6px; width:16px; height:16px; background:#0d6efd; border-radius:50%; box-shadow:0 0 0 4px rgba(13,110,253,.15); }
+
+    /* Glassy cards */
+    .card, .p-4.border, .bg-white { background: var(--surface-glass) !important; backdrop-filter: blur(6px); }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 0.5rem 1rem rgba(0,0,0,.08); transition: .2s ease; }
+
+    footer a { text-decoration: none; }
+
+    /* ===== POP-IN/OUT SECTION ANIMATION (shows when in view, hides when out) ===== */
+    .reveal { opacity: 0; transform: translateY(18px) scale(.96); visibility: hidden; }
+    .reveal.in { opacity: 1; transform: none; visibility: visible; transition: opacity .5s cubic-bezier(.2,.65,.2,1), transform .5s cubic-bezier(.2,.65,.2,1); }
+    .reveal.pop { animation: popIn .55s cubic-bezier(.2,.65,.2,1) both; }
+    .reveal.from-left.pop { animation-name: popInLeft; }
+    .reveal.from-right.pop { animation-name: popInRight; }
+    @keyframes popIn { 0%{opacity:0;transform:translateY(18px) scale(.96);}60%{opacity:1;transform:translateY(-2px) scale(1.02);}100%{opacity:1;transform:none;} }
+    @keyframes popInLeft { 0%{opacity:0;transform:translateX(-24px) scale(.96);}60%{opacity:1;transform:translateX(2px) scale(1.02);}100%{opacity:1;transform:none;} }
+    @keyframes popInRight { 0%{opacity:0;transform:translateX(24px) scale(.96);}60%{opacity:1;transform:translateX(-2px) scale(1.02);}100%{opacity:1;transform:none;} }
+
+    /* Section title accent */
+    .section-title { position: relative; display: inline-block; color: var(--text-on-dark); }
+    .section-title::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 3px; border-radius: 999px; background: linear-gradient(90deg, var(--brand-2), var(--brand-3)); opacity: .55; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; animation: none !important; visibility: visible !important; }
+      #bg-canvas { display: none; }
+      .navbar { transition: none; }
+    }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#topnav" data-bs-offset="80" tabindex="0">
+
+  <!-- Deep-programmer network background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- NAVBAR with About submenu -->
+  <nav id="topnav" class="navbar navbar-expand-lg fixed-top navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#home">AS</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#about" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">About</a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="aboutDropdown">
+              <li><a class="dropdown-item" href="#about">Overview</a></li>
+              <li><a class="dropdown-item" href="#skills">Skills</a></li>
+              <li><a class="dropdown-item" href="#education">Education</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" href="#contact">Contact</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="container position-relative">
+      <div class="row align-items-center g-4">
+        <!-- LEFT: INTRO -->
+        <div class="col-lg-7">
+          <div class="reveal in pop">
+            <h1 class="display-5 fw-bold mb-3">Anant Sirsath</h1>
+            <p class="lead mb-4">Software Developer with 2+ years of hands-on experience in .NET, SQL Server, and front-end (JavaScript/TypeScript). I modernize legacy systems, build APIs, and improve reliability and performance.</p>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <a href="#projects" class="btn btn-primary btn-lg"><i class="fa-solid fa-rocket me-2"></i>View Projects</a>
+              <a href="#contact" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-envelope me-2"></i>Get in Touch</a>
+              <a href="assets/Anant_Sirsath_Resume.pdf" class="btn btn-info btn-lg" target="_blank" rel="noopener">
+                <i class="fa-solid fa-file-lines me-2"></i>Resume
+              </a>
+            </div>
+            <div class="mt-4 text-light">
+              <i class="fa-solid fa-location-dot me-1"></i> Ontario, CA &nbsp;•&nbsp;
+              <a href="tel:+13435583964" class="link-light text-decoration-none"><i class="fa-solid fa-phone me-1"></i>+1 343-558-3964</a> &nbsp;•&nbsp;
+              <a href="mailto:anantsirsath746@gmail.com" class="link-light text-decoration-none"><i class="fa-solid fa-at me-1"></i>anantsirsath746@gmail.com</a>
+            </div>
+            <div class="mt-2">
+              <a class="me-3 link-light" href="https://www.linkedin.com/in/anant-sirsath-175723175" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin fa-lg"></i><span class="visually-hidden">LinkedIn</span></a>
+              <a class="link-light" href="https://github.com/lcow2412" target="_blank" rel="noopener"><i class="fa-brands fa-github fa-lg"></i><span class="visually-hidden">GitHub</span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: AT A GLANCE (your snippet beside intro) -->
+        <div class="col-lg-5">
+          <div class="p-4 rounded-4 border bg-white shadow-sm h-100 reveal in pop">
+            <h2 class="h5 mb-3">At a glance</h2>
+            <div class="row g-3 glance-tiles">
+              <div class="col-6">
+                <div class="p-3 rounded-3 text-center tile tile-1">
+                  <div class="fw-bold fs-5">2+ yrs</div>
+                  <div class="small" style="opacity:.9">Professional exp.</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-3 text-center tile tile-2">
+                  <div class="fw-bold fs-5">.NET</div>
+                  <div class="small" style="opacity:.9">C# • ASP.NET Core</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-3 text-center tile tile-3">
+                  <div class="fw-bold fs-5">Frontend</div>
+                  <div class="small" style="opacity:.9">Angular • React</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-3 text-center tile tile-4">
+                  <div class="fw-bold fs-5">Databases</div>
+                  <div class="small" style="opacity:.9">SQL Server • Postgres</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- row -->
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <h2 class="mb-3 section-title reveal">About Me</h2>
+          <div class="p-4 border rounded-4 bg-white reveal">
+            <p>
+              I enjoy supporting, maintaining, and modernizing legacy software systems, APIs, and databases. My strengths include debugging, testing, OOP, and workflow automation. I’m eager to contribute to complex administration systems while continuously learning and applying best practices.
+            </p>
+           <div class="mt-3 tags">
+  <span class="tag cyan reveal">Problem-solving</span>
+  <span class="tag violet reveal">Communication</span>
+  <span class="tag emerald reveal">Collaboration</span>
+  <span class="tag cyan reveal">Adaptability</span>
+  <span class="tag violet reveal">Attention to detail</span>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="mb-4 section-title reveal">Skills</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-hover h-100 reveal">
+            <div class="card-body">
+              <h3 class="h6 text-uppercase text-secondary">Languages & Frameworks</h3>
+              <ul class="mb-0 small">
+                <li>C#, .NET Core, ASP.NET</li>
+                <li>TypeScript, JavaScript (ES6+)</li>
+                <li>Angular, ReactJS</li>
+                <li>Python</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-hover h-100 reveal">
+            <div class="card-body">
+              <h3 class="h6 text-uppercase text-secondary">Databases</h3>
+              <ul class="mb-0 small">
+                <li>Microsoft SQL Server, PostgreSQL</li>
+                <li>PL/SQL, Stored Procedures</li>
+                <li>Query Optimization</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-hover h-100 reveal">
+            <div class="card-body">
+              <h3 class="h6 text-uppercase text-secondary">Cloud & DevOps</h3>
+              <ul class="mb-0 small">
+                <li>Azure (AKS, DevOps, CI/CD)</li>
+                <li>AWS (Learning)</li>
+                <li>Git, GitHub</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-hover h-100 reveal">
+            <div class="card-body">
+              <h3 class="h6 text-uppercase text-secondary">Practices & Other</h3>
+              <ul class="mb-0 small">
+                <li>OOP, Agile/Scrum, TDD</li>
+                <li>Debugging, Profiling, Documentation</li>
+                <li>REST APIs, Event-driven (Kafka, MSMQ)</li>
+                <li>Salesforce exposure</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div><!-- row -->
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section">
+    <div class="container">
+      <h2 class="mb-4 section-title reveal">Experience</h2>
+      <div class="timeline">
+        <div class="t-item reveal from-left">
+          <h3 class="h5 mb-1" style="color:var(--text-on-dark)">Software Developer & Research Associate — University of Ottawa with NRC</h3>
+          <div class="text-light small mb-2">May 2025 – Aug 2025 · Python, Node.js, React, YOLOv5, Azure DevOps, Agile</div>
+          <div class="p-4 border rounded-4 bg-white">
+            <ul class="small mb-0">
+              <li>Enhanced legacy microservices/APIs, improving execution speed and memory efficiency for real-time workflows.</li>
+              <li>Built React monitoring tools to enhance system visibility and speed decision-making.</li>
+              <li>Implemented CI/CD in Azure DevOps, cutting manual build tasks by <strong>55%</strong>.</li>
+              <li>Improved reliability via automated testing (unit, integration, regression) within Agile governance.</li>
+              <li>Documented processes to streamline collaboration across teams.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="t-item reveal from-right">
+          <h3 class="h5 mb-1" style="color:var(--text-on-dark)">Associate Software Developer — The One Technologies</h3>
+          <div class="text-light small mb-2">Jan 2022 – Dec 2023 · C#/.NET Core, Angular, TypeScript, SQL Server, Azure, AWS</div>
+          <div class="p-4 border rounded-4 bg-white">
+            <ul class="small mb-0">
+              <li>Maintained .NET Core back-end services for healthcare/finance, processing <strong>7,000+ daily records</strong> with &lt;<strong>200ms</strong> latency.</li>
+              <li>Optimized SQL Server databases to enhance scalability and reporting accuracy.</li>
+              <li>Shipped Angular features for member/employer portals, reducing system errors.</li>
+              <li>Deployed solutions on Azure to improve reliability and minimize downtime.</li>
+              <li>Practiced Agile via code reviews, documentation, and knowledge-sharing.</li>
+            </ul>
+          </div>
+        </div>
+      </div><!-- timeline -->
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="mb-4 section-title reveal">Projects</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 card-hover reveal">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex align-items-center mb-2">
+                <i class="fa-solid fa-shield-halved me-2"></i>
+                <h3 class="h6 mb-0">Now Secure — R&D Prototype</h3>
+              </div>
+              <p class="small flex-grow-1">Python-based encryption/decryption app implementing AES & RSA for multimedia data; efficient key management and performance testing for reliability and compliance.</p>
+              <div class="small text-secondary">Tech: Python • AES • RSA</div>
+            </div>
+          </div>
+        </div>
+        <!-- Add more project cards as needed -->
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section">
+    <div class="container">
+      <h2 class="mb-4 section-title reveal">Education</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="p-4 border rounded-4 h-100 bg-white reveal">
+            <h3 class="h6 mb-1">Post Graduation — Full Stack Software Development</h3>
+            <div class="text-secondary small mb-2">Lambton College · Jan 2024 – Aug 2025 · Ottawa, Canada</div>
+            <p class="small mb-0">Focused on end-to-end development across front-end, back-end, and cloud practices.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-4 border rounded-4 h-100 bg-white reveal">
+            <h3 class="h6 mb-1">Bachelor of Engineering — Software Engineering</h3>
+            <div class="text-secondary small mb-2">Gujarat Technological University · May 2019 – Apr 2022 · Ahmedabad, India</div>
+            <p class="small mb-0">Strong foundation in software engineering principles and problem solving.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="mb-3 section-title reveal">Contact</h2>
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6 reveal from-left">
+          <div class="p-4 border rounded-4 bg-white">
+            <form id="contactForm" class="needs-validation" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="name">Name</label>
+                  <input class="form-control" id="name" name="name" type="text" required />
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="email">Email</label>
+                  <input class="form-control" id="email" name="email" type="email" required />
+                  <div class="invalid-feedback">Please provide a valid email.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="message">Message</label>
+                  <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+                  <div class="invalid-feedback">Please write a short message.</div>
+                </div>
+                <div class="col-12 d-grid d-sm-flex gap-2">
+                  <button class="btn btn-primary" type="submit">Send Message</button>
+                  <a class="btn btn-outline-secondary" href="mailto:anantsirsath746@gmail.com">Email Directly</a>
+                </div>
+              </div>
+            </form>
+            <div id="formAlert" class="alert alert-success mt-3 d-none" role="alert">
+              Thanks! Your (demo) message has been captured locally in the browser.
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal from-right">
+          <div class="p-4 border rounded-4 bg-white h-100">
+            <h3 class="h6 mb-3">Connect</h3>
+            <ul class="list-unstyled small mb-0">
+              <li class="mb-2"><i class="fa-solid fa-phone me-2"></i><a href="tel:+13435583964">+1 343-558-3964</a></li>
+              <li class="mb-2"><i class="fa-solid fa-at me-2"></i><a href="mailto:anantsirsath746@gmail.com">anantsirsath746@gmail.com</a></li>
+              <li class="mb-2"><i class="fa-brands fa-linkedin me-2"></i><a href="#" target="_blank" rel="noopener">LinkedIn</a> (add your URL)</li>
+              <li class=""><i class="fa-brands fa-github me-2"></i><a href="#" target="_blank" rel="noopener">GitHub</a> (add your URL)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-top py-4 bg-light">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div class="small text-dark">© <span id="year"></span> Anant Sirsath. All rights reserved.</div>
+      <a class="small text-dark" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Floating control -->
+  <div class="ctrl" id="bgToggle" style="position: fixed; right: 14px; bottom: 14px; z-index: 1000; border-radius: 999px; background: rgba(255,255,255,.9); box-shadow: 0 6px 18px rgba(0,0,0,.15); display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 14px; cursor: pointer; user-select: none;">
+    <i class="fa-solid fa-gear"></i>
+    <span class="label" style="font-weight:600">Pause background</span>
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Form validation + demo local storage
+    (function(){
+      const form = document.getElementById('contactForm');
+      const alertEl = document.getElementById('formAlert');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          e.stopPropagation();
+          form.classList.add('was-validated');
+          return;
+        }
+        const data = Object.fromEntries(new FormData(form).entries());
+        localStorage.setItem('contactMessage', JSON.stringify({ ...data, ts: new Date().toISOString() }));
+        alertEl.classList.remove('d-none');
+        form.reset();
+        form.classList.remove('was-validated');
+      });
+    })();
+
+    // ScrollSpy
+    const scrollSpy = new bootstrap.ScrollSpy(document.body, { target: '#topnav', offset: 100 });
+
+    // ============================================
+    // PROGRAMMING BACKGROUND: NETWORK / DATA PULSES
+    // ============================================
+    (function() {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      const ctrl = document.getElementById('bgToggle');
+
+      const CONFIG = {
+        nodeCountBase: 90,
+        linkDistance: 140,
+        nodeSize: [1.2, 2.4],
+        nodeSpeed: 0.15,
+        lineColor: 'rgba(120, 210, 255, 0.25)',
+        nodeColor: 'rgba(160, 240, 255, 0.9)',
+        pulseColor: '#aef',
+        pulseEveryMs: 900,
+        pulseSpeed: 0.9,
+        mouseInfluence: 120,
+        parallax: 0.03,
+      };
+
+      let width = 0, height = 0, nodes = [], edges = [], pulses = [], paused = false, mouse = {x: null, y: null}, parallax = {x:0,y:0};
+
+      function rand(min, max) { return Math.random() * (max - min) + min; }
+
+      function resize() {
+        const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(1,0,0,1,0,0); ctx.scale(dpr, dpr);
+
+        width = window.innerWidth; height = window.innerHeight;
+        const scale = Math.sqrt((width * height) / (1440 * 900));
+        const nodeCount = Math.max(50, Math.floor(CONFIG.nodeCountBase * scale));
+
+        nodes = Array.from({length: nodeCount}, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: rand(-CONFIG.nodeSpeed, CONFIG.nodeSpeed),
+          vy: rand(-CONFIG.nodeSpeed, CONFIG.nodeSpeed),
+          r: rand(CONFIG.nodeSize[0], CONFIG.nodeSize[1])
+        }));
+
+        rebuildEdges();
+      }
+
+      function rebuildEdges() {
+        edges = [];
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const a = nodes[i], b = nodes[j];
+            const dx = a.x - b.x, dy = a.y - b.y;
+            const d2 = dx*dx + dy*dy;
+            if (d2 <= CONFIG.linkDistance * CONFIG.linkDistance) {
+              const d = Math.sqrt(d2);
+              edges.push({ a, b, d });
+            }
+          }
+        }
+      }
+
+      function tickNodes() {
+        for (const n of nodes) {
+          if (mouse.x !== null) {
+            const dx = mouse.x - n.x, dy = mouse.y - n.y;
+            const dist2 = dx*dx + dy*dy;
+            if (dist2 < CONFIG.mouseInfluence * CONFIG.mouseInfluence) {
+              const d = Math.sqrt(dist2 + 0.0001);
+              n.vx += (dx / d) * 0.003;
+              n.vy += (dy / d) * 0.003;
+            }
+          }
+          n.x += n.vx + parallax.x; n.y += n.vy + parallax.y;
+
+          if (n.x < -50) n.x = width + 50;
+          if (n.x > width + 50) n.x = -50;
+          if (n.y < -50) n.y = height + 50;
+          if (n.y > height + 50) n.y = -50;
+        }
+      }
+
+      function drawNetwork() {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.lineWidth = 1;
+        for (const e of edges) {
+          const dx = e.a.x - e.b.x, dy = e.a.y - e.b.y;
+          const d2 = dx*dx + dy*dy;
+          if (d2 <= CONFIG.linkDistance * CONFIG.linkDistance) {
+            const alpha = 1 - (Math.sqrt(d2) / CONFIG.linkDistance);
+            ctx.strokeStyle = CONFIG.lineColor.replace(/0\.25\)/, `${(0.12 + alpha * 0.35).toFixed(3)})`);
+            ctx.beginPath();
+            ctx.moveTo(e.a.x, e.a.y);
+            ctx.lineTo(e.b.x, e.b.y);
+            ctx.stroke();
+          }
+        }
+
+        for (const n of nodes) {
+          ctx.beginPath();
+          ctx.fillStyle = CONFIG.nodeColor;
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function launchPulse() {
+        if (edges.length === 0) return;
+        const e = edges[(Math.random() * edges.length) | 0];
+        pulses.push({ edge: e, t: 0 });
+      }
+
+      function drawPulses() {
+        ctx.save();
+        for (let i = pulses.length - 1; i >= 0; i--) {
+          const p = pulses[i];
+          p.t += CONFIG.pulseSpeed * 0.01;
+          if (p.t >= 1) { pulses.splice(i, 1); continue; }
+          const x = p.edge.a.x + (p.edge.b.x - p.edge.a.x) * p.t;
+          const y = p.edge.a.y + (p.edge.b.y - p.edge.a.y) * p.t;
+          ctx.fillStyle = '#c7f5ff';
+          ctx.beginPath();
+          ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function loop() {
+        tickNodes();
+        if ((performance.now() | 0) % 18 === 0) rebuildEdges();
+        drawNetwork();
+        drawPulses();
+        requestAnimationFrame(loop);
+      }
+
+      // Pause/Play control
+      ctrl.addEventListener('click', () => {
+        paused = !paused;
+        ctrl.querySelector('.label').textContent = paused ? 'Play background' : 'Pause background';
+        canvas.style.opacity = paused ? 0 : 1;
+      });
+
+      // Mouse
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX; mouse.y = e.clientY;
+        parallax.x = (e.clientX / window.innerWidth - 0.5) * CONFIG.parallax;
+        parallax.y = (e.clientY / window.innerHeight - 0.5) * CONFIG.parallax;
+      });
+      window.addEventListener('mouseleave', () => { mouse.x = mouse.y = null; parallax.x = parallax.y = 0; });
+
+      window.addEventListener('resize', resize);
+      resize();
+      loop();
+      setInterval(launchPulse, CONFIG.pulseEveryMs);
+    })();
+
+    // ======================================
+    // IntersectionObserver POP-IN/OUT (empty until visible)
+    // ======================================
+    (function(){
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const el = entry.target;
+          if (entry.isIntersecting) {
+            el.classList.add('in','pop');
+          } else {
+            el.classList.remove('in','pop'); // pop OUT when not in view
+          }
+        });
+      }, { threshold: 0.2, rootMargin: '0px 0px -5% 0px' });
+
+      // Start with all sections (except hero text which already has in+pop) hidden
+      document.querySelectorAll('section .reveal, .timeline .reveal, .card.reveal, .section-title.reveal').forEach(el => io.observe(el));
+    })();
+
+    // ======================================
+    // Smart navbar: hide on scroll down, show on scroll up
+    // ======================================
+    (function(){
+      const nav = document.getElementById('topnav');
+      let lastY = window.scrollY, ticking=false;
+      function onScroll(){
+        const y = window.scrollY;
+        nav.classList.toggle('nav-scrolled', y > 10);
+        if (y > lastY + 4 && y > 120) { nav.classList.add('nav-hidden'); }     // scrolling down
+        else if (y < lastY - 4) { nav.classList.remove('nav-hidden'); }        // scrolling up
+        lastY = y;
+        ticking=false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) { window.requestAnimationFrame(onScroll); ticking=true; }
+      }, { passive:true });
+    })();
+  </script>
+</body>
+</html>
